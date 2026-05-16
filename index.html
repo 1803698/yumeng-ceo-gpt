@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>余猛 CEO胜任力多维评估</title>
+<style>
+:root{
+  --bg:#0b0f14;--card:#111826;--text:#e6edf3;--muted:#9aa4b2;
+  --accent:#4da3ff;--good:#6ee7b7;--mid:#fcd34d;--risk:#fca5a5;
+}
+body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d1117);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto}
+.container{max-width:1100px;margin:auto;padding:40px}
+h1{font-size:38px}
+h2{margin-top:40px;border-left:4px solid var(--accent);padding-left:10px}
+.card{background:var(--card);padding:20px;border-radius:12px;margin-top:20px}
+.score{font-size:14px;margin-top:6px}
+.bar{height:6px;background:#1f2937;border-radius:6px;margin-top:6px}
+.bar span{display:block;height:6px;border-radius:6px;background:var(--accent)}
+.tag{display:inline-block;padding:4px 8px;border-radius:8px;font-size:12px;margin-right:6px}
+.good{background:#123d2f;color:var(--good)}
+.mid{background:#3d341c;color:var(--mid)}
+.risk{background:#3d1c1c;color:var(--risk)}
+p{color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div id="password-gate" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif">
+  <div style="text-align:center;padding:2rem">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 1.5rem;display:block"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <h2 style="color:#e2e8f0;margin:0 0 .5rem;font-size:1.25rem;font-weight:600">访问验证</h2>
+    <p style="color:#94a3b8;margin:0 0 1.5rem;font-size:.875rem">请输入密码以访问此页面</p>
+    <input id="pwd-input" type="password" placeholder="请输入密码" style="width:220px;padding:.625rem 1rem;border:1px solid #334155;border-radius:.5rem;background:#1e293b;color:#e2e8f0;font-size:.875rem;outline:none;transition:border-color .2s" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#334155'" />
+    <div id="pwd-error" style="color:#f87171;font-size:.75rem;margin-top:.5rem;display:none">密码错误，请重试</div>
+    <button onclick="checkPassword()" style="margin-top:1rem;padding:.625rem 2rem;background:#3b82f6;color:#fff;border:none;border-radius:.5rem;font-size:.875rem;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#2563eb'" onmouseout="this.style.background='#3b82f6'">确认</button>
+  </div>
+</div>
+<script>
+(function(){
+  if(sessionStorage.getItem('__pwd_ok__')==='1'){
+    document.getElementById('password-gate').style.display='none';return;
+  }
+  document.getElementById('pwd-input').addEventListener('keydown',function(e){
+    if(e.key==='Enter')checkPassword();
+  });
+})();
+function checkPassword(){
+  var input=document.getElementById('pwd-input').value;
+  if(input==='liuxiang'){
+    sessionStorage.setItem('__pwd_ok__','1');
+    document.getElementById('password-gate').style.display='none';
+  }else{
+    document.getElementById('pwd-error').style.display='block';
+    document.getElementById('pwd-input').style.borderColor='#f87171';
+    document.getElementById('pwd-input').value='';
+    setTimeout(function(){document.getElementById('pwd-input').style.borderColor='#334155';},1500);
+  }
+}
+</script>
+<div class="container">
+
+<h1>余猛｜CEO胜任力多维评估</h1>
+<p>基于多轮沟通记录与结构化分析（投资人视角）</p>
+
+<h2>一、总体判断</h2>
+<div class="card">
+<p><b>结论：</b>余猛属于“强0→1型创始人”，具备高执行与高信念，但在规模化阶段存在结构性能力缺口。</p>
+<p><span class="tag good">探索能力强</span><span class="tag mid">放大能力待验证</span><span class="tag risk">组织能力不足</span></p>
+</div>
+
+<h2>二、商业与业务内核</h2>
+<div class="card">
+<p><b>1. 商业敏锐度：</b>中等</p>
+<div class="bar"><span style="width:60%"></span></div>
+<p>能识别AI Agent方向机会，但闭环验证能力尚未体现。</p>
+
+<p><b>2. 产品执念：</b>强</p>
+<div class="bar"><span style="width:85%"></span></div>
+<p>明显以产品和创新为核心驱动力。</p>
+
+<p><b>3. 资源能力：</b>弱</p>
+<div class="bar"><span style="width:40%"></span></div>
+<p>对融资与资源持克制态度，资源杠杆能力未体现。</p>
+</div>
+
+<h2>三、认知与心智模型</h2>
+<div class="card">
+<p><b>自驱力：</b>极强</p>
+<div class="bar"><span style="width:90%"></span></div>
+
+<p><b>反思能力：</b>中等</p>
+<div class="bar"><span style="width:60%"></span></div>
+<p>存在自洽逻辑，但外部认知输入较弱。</p>
+
+<p><b>抗不确定性：</b>极强</p>
+<div class="bar"><span style="width:90%"></span></div>
+</div>
+
+<h2>四、组织与执行引擎</h2>
+<div class="card">
+<p><b>战略拆解：</b>弱</p>
+<div class="bar"><span style="width:45%"></span></div>
+
+<p><b>数据决策：</b>弱</p>
+<div class="bar"><span style="width:40%"></span></div>
+
+<p><b>团队管理：</b>中等偏弱</p>
+<div class="bar"><span style="width:50%"></span></div>
+</div>
+
+<h2>五、人格与价值观</h2>
+<div class="card">
+<p><b>长期主义：</b>强</p>
+<div class="bar"><span style="width:85%"></span></div>
+
+<p><b>契约与格局：</b>中等</p>
+<div class="bar"><span style="width:60%"></span></div>
+
+<p><b>商业底线：</b>中高</p>
+<div class="bar"><span style="width:70%"></span></div>
+</div>
+
+<h2>六、行业与趋势洞察</h2>
+<div class="card">
+<p><b>赛道理解：</b>中等</p>
+<div class="bar"><span style="width:65%"></span></div>
+
+<p><b>趋势捕捉：</b>较强</p>
+<div class="bar"><span style="width:75%"></span></div>
+</div>
+
+<h2>七、最终投资视角结论</h2>
+<div class="card">
+<p><b>一句话：</b>这是一个“可以把0做出来的人”，但不确定“能否把1做成10”。</p>
+<p><b>投资建议：</b>适合早期小额下注，但需观察其组织与路径能力是否进化。</p>
+</div>
+
+
+<h2>八、创始人对标评分（投资人参考核心模块）</h2>
+<div class="card">
+<p><b>说明：</b>将余猛与两类典型创始人进行对比：</p>
+<ul>
+<li>A类：成功AI创业者（0→10跑通）</li>
+<li>B类：失败创业者（停留在0→1或中途失速）</li>
+</ul>
+
+<table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:14px">
+<tr style="color:#9aa4b2;border-bottom:1px solid #1f2937">
+<th align="left">维度</th>
+<th align="left">余猛</th>
+<th align="left">成功创始人</th>
+<th align="left">失败创始人</th>
+</tr>
+
+<tr>
+<td>执行力</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+<td>★★★☆☆</td>
+</tr>
+<tr>
+<td>战略路径能力</td>
+<td>★★☆☆☆</td>
+<td>★★★★☆</td>
+<td>★★☆☆☆</td>
+</tr>
+<tr>
+<td>组织能力</td>
+<td>★★☆☆☆</td>
+<td>★★★★☆</td>
+<td>★☆☆☆☆</td>
+</tr>
+<tr>
+<td>产品直觉</td>
+<td>★★★★☆</td>
+<td>★★★★☆</td>
+<td>★★★☆☆</td>
+</tr>
+<tr>
+<td>资源整合能力</td>
+<td>★★☆☆☆</td>
+<td>★★★★☆</td>
+<td>★★☆☆☆</td>
+</tr>
+<tr>
+<td>抗压与韧性</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+<td>★★★☆☆</td>
+</tr>
+<tr>
+<td>认知开放性</td>
+<td>★★★☆☆</td>
+<td>★★★★☆</td>
+<td>★★☆☆☆</td>
+</tr>
+</table>
+
+<p style="margin-top:16px"><b>关键结论：</b></p>
+<ul>
+<li>余猛在“执行力 / 抗压能力”维度已接近成功创始人</li>
+<li>在“战略路径 / 组织能力 / 资源整合”上明显低于成功创始人</li>
+<li>与失败创始人的差异在于：<b>意志力与行动力更强</b></li>
+</ul>
+
+<p><b>投资含义：</b></p>
+<p>他不是“低质量创始人”，而是“高潜力但未进化完成的创始人”。
+是否成功，取决于未来是否补齐能力短板，而不是当前能力。</p>
+</div>
+
+</div>
+</body>
+</html>
